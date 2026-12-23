@@ -1,0 +1,80 @@
+// Focus Ringkas: daftar email selebar layar, satu baris per email; email dibuka di tempat daftar.
+// Perilaku buka/kembali ada di focus.js. Di layar <= 768px mengikuti Elastic.
+@import "../../elastic/styles/styles.less";
+@import "../../focus_panel/styles/_focus";
+
+@color-taskmenu-background:                 #fff;
+@color-taskmenu-button:                     #3c4f5e;
+@color-taskmenu-button-hover:               #14212b;
+@color-taskmenu-button-selected:            #005f96;
+@color-taskmenu-button-selected-hover:      #005f96;
+@color-taskmenu-button-selected-background: #e3f1fa;
+@color-taskmenu-button-background-hover:    #eef3f6;
+@color-taskmenu-button-action:              @color-main;
+@color-taskmenu-button-action-hover:        #005f96;
+@color-drag-layer:                          #fff;
+@color-drag-layer-background:               #0b3a5b;
+@color-layout-sidebar-background:           #f6f9fb;
+
+#layout-menu { border-right: 1px solid @color-layout-border; }
+html.dark-mode #layout-menu { border-color: @color-dark-border; }
+
+.focus-back { display: none !important; }
+
+@media screen and (min-width: (@screen-width-small + 1px)) {
+    body.focus-wide {
+        #layout {
+            display: grid;
+            grid-template-columns: auto auto minmax(0, 1fr);
+            grid-template-rows: @layout-header-height minmax(0, 1fr);
+        }
+        #layout-menu { grid-column: 1; grid-row: ~"1 / 3"; }
+        #layout-sidebar { grid-column: 2; grid-row: ~"1 / 3"; width: 250px !important; min-width: 0; max-width: none; }
+        // toolbar email di atas; daftar menutupi area baca
+        #layout-content { grid-column: 3; grid-row: ~"1 / 3"; min-width: 0; }
+        #layout-list {
+            grid-column: 3; grid-row: 2; z-index: 1;
+            width: auto !important; min-width: 0; max-width: none; border: 0;
+        }
+        .column-resizer { display: none; }
+        #layout-list > .header .header-title { display: none; }
+        #layout-list > .header { justify-content: flex-start; }
+
+        &.focus-reading {
+            #layout-list { display: none; }
+            .focus-back { display: block !important; position: absolute; left: .5rem; z-index: 1; }
+        }
+
+        .messagelist {
+            td.subject {
+                flex-wrap: nowrap;
+                align-items: center;
+                
+
+                span.msgicon { order: 0; flex: none; }
+                span.fromto { order: 1; flex: ~"0 0 clamp(9em, 22%, 17em)"; padding-left: .75em; font-size: 100%; color: inherit; }
+                span.subject { order: 2; flex: ~"1 1 0"; width: auto; min-width: 0; padding-right: 1rem; }
+                span.date, span.size { order: 3; flex: none; }
+            }
+            // dua sel flex tanpa ini ditumpuk vertikal oleh browser
+            tr:not([style*="none"]) { display: flex; }
+            td.subject { flex: ~"1 1 0"; min-width: 0; padding-right: .75rem; }
+            td.selection, td.threads { flex: none; }
+            td.subject span { line-height: 2.7em; }
+            td.selection, td.threads { line-height: 2.7em; }
+            td.flags {
+                position: static !important; flex: none; width: 4em; padding: 0 .5rem 0 0; justify-content: flex-start;
+                display: flex; align-items: center; flex-direction: row-reverse;
+                .flag:not(:hover) span.unflagged { visibility: hidden; }
+            }
+            tr.unread td.subject span.fromto { font-weight: bold; }
+            tr:hover td { background-color: #f3f7fa; }
+            tr.selected:hover td { background-color: @color-list-selected-background; }
+        }
+    }
+    html.dark-mode body.focus-wide .messagelist {
+        tr:hover td { background-color: #1c2a36; }
+        tr.selected:hover td { background-color: @color-dark-list-selected-background; }
+    }
+    html.dark-mode body.focus-wide #layout-list { background-color: @color-dark-background; }
+}

@@ -1,0 +1,48 @@
+// Focus Panel: tiga panel terpisah di atas latar lembut, rail biru tua.
+// Kompilasi: lihat README.md
+@import "../../elastic/styles/styles.less";
+@import "_focus";
+
+@color-taskmenu-background:                 #0b3a5b;
+@color-taskmenu-button-selected-background: #14557f;
+@color-taskmenu-button-background-hover:    #114a70;
+@color-taskmenu-button-action:              #8fd0f5;
+@color-taskmenu-button-action-hover:        #fff;
+@color-taskmenu-button-logout:              #ffb0ad;
+@color-taskmenu-button-logout-hover:        #ffd0ce;
+@color-drag-layer-background:               #0b3a5b;
+
+@panel-gap: 10px;
+
+@media screen and (min-width: (@screen-width-small + 1px)) {
+    #layout { background: #e4ebf0; }
+    html.dark-mode #layout { background: #0f161d; }
+
+    // logo berwarna perlu latar terang di atas rail gelap
+    #layout-menu .popover-header { background-color: #fff !important; }
+
+    body:not(.task-login) #layout > #layout-sidebar,
+    body:not(.task-login) #layout > #layout-list,
+    body:not(.task-login) #layout > #layout-content {
+        margin: @panel-gap 0 @panel-gap @panel-gap;
+        border: 0;
+        border-radius: 8px;
+        height: calc(~"100% - " (2 * @panel-gap));
+        box-shadow: 0 1px 2px fade(#0b3a5b, 16%);
+
+        & > .header { border-radius: 8px 8px 0 0; }
+        & > .footer { border-radius: 0 0 8px 8px; }
+        & > .iframe-wrapper { border-radius: 0 0 8px 8px; overflow: hidden; }
+    }
+    // lebar 100% bawaan Elastic + margin akan melebihi layar
+    body:not(.task-login) #layout > #layout-content { margin-right: @panel-gap; width: auto; min-width: 0; }
+
+    // sidebar kanan (halaman tulis email)
+    body:not(.task-login) #layout > #layout-sidebar.sidebar-right { margin: @panel-gap @panel-gap @panel-gap 0; }
+
+    html.dark-mode body:not(.task-login) #layout > #layout-sidebar,
+    html.dark-mode body:not(.task-login) #layout > #layout-list,
+    html.dark-mode body:not(.task-login) #layout > #layout-content { background-color: @color-dark-background; box-shadow: none; }
+
+    .messagelist tr.message.selected td:first-child { box-shadow: inset 3px 0 0 @color-main; }
+}

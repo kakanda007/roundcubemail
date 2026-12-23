@@ -1,0 +1,47 @@
+// Warna Focus, dipakai kedua tema. Diimpor sesudah Elastic, jadi nilai di sini yang berlaku.
+@color-main:                #007fc6;
+@color-main-dark:           #0b3a5b;
+@color-link:                #0072b3;
+@color-black:               #14212b;
+@color-error:               #c8201c;
+@color-success:             #2e8b57;
+@color-layout-header-background: #fff;
+@color-list-selected-background: #e3f1fa;
+@color-list-recent:         #005f96;
+@color-list-unread-status:  @color-main;
+@color-message-background:  #f1f7fb;
+@color-searchbar-background: #fff;
+@color-menu-hover-background: @color-main;
+
+@color-dark-background:     #16202a;
+@color-dark-border:         #33475a;
+@color-dark-main:           #0a6ca6;
+@color-dark-list-selected:  #7cc4ee;
+@color-dark-list-selected-background: #20374a;
+@color-dark-list-border:    #22313f;
+@color-dark-input-border-focus: #4da9df;
+@color-dark-input-addon-background: #22313f;
+@color-dark-popover-background: #101820;
+
+html.dark-mode a:not(.button):not(.btn) { &[href^="http"], &[href^="mailto:"] { color: #7cc4ee; } }
+
+// Fokus keyboard selalu terlihat
+#layout a:focus-visible, #layout button:focus-visible { outline: 2px solid @color-main; outline-offset: -2px; }
+
+#login-form .btn-primary { border-radius: 6px; font-weight: 600; }
+.btn { border-radius: 6px; }
+.task-login { 
+    #layout { background: #f2f6f9; }
+    #layout-content { background: transparent; }
+    #layout-content:before {
+        content: ""; position: fixed; top: 0; left: 0; right: 0; height: 5px;
+        background: linear-gradient(90deg, @color-main 0 78%, @color-error 78% 100%);
+    }
+}
+html.dark-mode .task-login #layout { background: @color-dark-background; }
+
+// merah logo terlalu gelap di atas latar gelap
+html.dark-mode .messagelist {
+    tr.flagged td, tr.flagged span.size, tr.flagged td.subject span.subject a,
+    tr.flagged td.subject span.date, tr.flagged td.subject span.fromto { color: #ff8c88; }
+}

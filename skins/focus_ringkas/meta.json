@@ -1,0 +1,11 @@
+{
+	"name": "Focus Ringkas",
+	"author": "PT Focus Inti Solusi (turunan Elastic oleh Aleksander Machniak)",
+	"license": "Creative Commons Attribution-ShareAlike",
+	"license-url": "http://creativecommons.org/licenses/by-sa/3.0/",
+	"extends": "elastic",
+	"meta": {
+		"theme-color": "#ffffff",
+		"msapplication-navbutton-color": "#ffffff"
+	}
+}
