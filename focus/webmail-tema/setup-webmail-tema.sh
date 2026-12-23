@@ -4,9 +4,11 @@
 #   sudo bash setup-webmail-tema.sh                          # --check (default, READ-ONLY)
 #   sudo bash setup-webmail-tema.sh --apply                  # pasang sebagai PILIHAN (tampilan user tidak berubah)
 #   sudo bash setup-webmail-tema.sh --default focus_panel    # jadikan tema bawaan (juga: focus_ringkas, elastic)
+#   sudo bash setup-webmail-tema.sh --force focus_panel      # WAJIB untuk semua user, pilihan tema di Settings hilang
 #   sudo bash setup-webmail-tema.sh --rollback               # lepas kedua tema, kembali ke tema bawaan lama
 #
 # Tema bawaan berlaku untuk halaman login dan user yang belum pernah memilih tema sendiri.
+# --force tidak mengubah database: jalankan --default lagi, pilihan tiap user kembali seperti semula.
 set -uo pipefail
 [ "$EUID" -eq 0 ] || { echo "Jalankan dengan sudo"; exit 1; }
 MODE=${1:---check}; DEF=${2:-}
@@ -57,19 +59,23 @@ case "$MODE" in
   [ $NFAIL = 0 ] || abort
   hdr "SELESAI"; echo "  Coba: Settings → Preferences → User Interface → Interface skin → Save."
   echo "  Jadikan bawaan: sudo bash $0 --default focus_panel" ;;
---default)
+--default|--force)
   [[ "$DEF" =~ ^(focus_panel|focus_ringkas|elastic)$ ]] || die "pilih: focus_panel, focus_ringkas, atau elastic"
   [ -f "$RC/skins/$DEF/meta.json" ] || die "$DEF belum terpasang, jalankan --apply dulu"
-  hdr "Tema bawaan: $(conf skin) → $DEF"; backup; strip
+  hdr "Tema $([ "$MODE" = --force ] && echo "wajib semua user" || echo bawaan): $(conf skin) → $DEF"; backup; strip
   tail -n 3 "$CONF" | grep -qF '?>' && { echo "config diakhiri '?>'"; abort; }
-  printf "%s (setup-webmail-tema.sh)\n\$config['skin'] = '%s';\n%s\n" "$M1" "$DEF" "$M2" >> "$CONF"
+  { printf "%s (setup-webmail-tema.sh)\n\$config['skin'] = '%s';\n" "$M1" "$DEF"
+    [ "$MODE" = --default ] || printf "\$config['dont_override'][] = 'skin';\n"
+    printf "%s\n" "$M2"; } >> "$CONF"
   php -l "$CONF" >/dev/null && [ "$(conf skin)" = "$DEF" ] || { echo "config tidak terbaca"; abort; }
+  [ "$MODE" = --default ] || [[ " $(conf dont_override) " == *" skin "* ]] || { echo "kunci tema tidak terbaca"; abort; }
   systemctl reload "$FPM" || abort; sleep 2; login_ok "$DEF"; [ $NFAIL = 0 ] || abort
-  echo "  User yang pernah memilih tema sendiri tetap memakai pilihannya." ;;
+  if [ "$MODE" = --force ]; then echo "  Semua user memakai $DEF mulai halaman berikutnya yang dibuka."; echo "  Buka lagi pilihannya: sudo bash $0 --default $DEF"
+  else echo "  User yang pernah memilih tema sendiri tetap memakai pilihannya."; fi ;;
 --rollback)
   hdr "Lepas tema"; backup; strip; php -l "$CONF" >/dev/null || abort
   for s in $SKINS; do rm -rf "$RC/skins/$s"; done
   systemctl reload "$FPM"; sleep 2; login_ok "$(conf skin)"; [ $NFAIL = 0 ] || die "cek halaman login"
   echo "  User yang memilih tema Focus otomatis memakai tema bawaan." ;;
-*) sed -n 2,9p "$0"; exit 1 ;;
+*) sed -n 2,10p "$0"; exit 1 ;;
 esac
