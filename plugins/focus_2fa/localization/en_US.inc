@@ -1,0 +1,33 @@
+<?php
+
+$labels['title'] = 'Two-step verification';
+$labels['challenge'] = 'Enter the 6-digit code from your authenticator app.';
+$labels['code'] = 'Code';
+$labels['codeapp'] = '6-digit code from the app';
+$labels['remember'] = 'Don\'t ask again on this device for 30 days';
+$labels['verify'] = 'Verify';
+$labels['lost'] = 'No phone? Enter one of your backup codes. If you have none, contact IT.';
+$labels['otheraccount'] = 'Sign in with another account';
+$labels['wrong'] = 'That code is wrong or already used. Wait for a new code, then try again.';
+$labels['locked'] = 'Too many wrong codes. Wait a few minutes, then try again.';
+$labels['error'] = 'The code can\'t be checked right now. Contact IT.';
+$labels['intro'] = 'After your password, webmail will also ask for a code from an app on your phone, such as Google Authenticator or Microsoft Authenticator. Install the app first.';
+$labels['introimap'] = 'This applies to webmail only. Outlook and mail apps on your phone keep working with your password.';
+$labels['password'] = 'Your current email password';
+$labels['wrongpass'] = 'That password is wrong.';
+$labels['start'] = 'Continue';
+$labels['scan'] = 'Scan this QR code with your authenticator app.';
+$labels['manual'] = 'Can\'t scan it? Type this key into the app:';
+$labels['activate'] = 'Turn on';
+$labels['cancel'] = 'Cancel';
+$labels['enabled'] = 'Two-step verification is on.';
+$labels['savecodes'] = 'Save these backup codes somewhere safe, not only on your phone. Each code works once if you lose your phone. They won\'t be shown again.';
+$labels['saved'] = 'I\'ve saved them';
+$labels['active'] = 'Two-step verification is on for this account.';
+$labels['counts'] = 'Backup codes left: $codes. Remembered devices: $devices.';
+$labels['forget'] = 'Forget all devices';
+$labels['forgotten'] = 'Every device will need a code at the next sign-in.';
+$labels['manage'] = 'New backup codes or turn off';
+$labels['newcodes'] = 'Create new backup codes';
+$labels['disable'] = 'Turn off verification';
+$labels['disabled'] = 'Two-step verification is off.';

@@ -1,0 +1,33 @@
+<?php
+
+$labels['title'] = 'Verifikasi dua langkah';
+$labels['challenge'] = 'Masukkan kode 6 digit dari aplikasi authenticator.';
+$labels['code'] = 'Kode';
+$labels['codeapp'] = 'Kode 6 digit dari aplikasi';
+$labels['remember'] = 'Jangan tanya lagi di perangkat ini selama 30 hari';
+$labels['verify'] = 'Verifikasi';
+$labels['lost'] = 'HP tidak ada? Masukkan salah satu kode cadangan. Kalau tidak punya, hubungi IT.';
+$labels['otheraccount'] = 'Masuk dengan akun lain';
+$labels['wrong'] = 'Kode salah atau sudah dipakai. Tunggu kode baru, lalu coba lagi.';
+$labels['locked'] = 'Terlalu banyak kode salah. Tunggu beberapa menit, lalu coba lagi.';
+$labels['error'] = 'Kode belum bisa diperiksa. Hubungi IT.';
+$labels['intro'] = 'Setelah password, webmail juga akan meminta kode dari aplikasi di HP, misalnya Google Authenticator atau Microsoft Authenticator. Pasang aplikasinya dulu.';
+$labels['introimap'] = 'Ini hanya berlaku untuk webmail. Outlook dan aplikasi email di HP tetap memakai password seperti biasa.';
+$labels['password'] = 'Password email saat ini';
+$labels['wrongpass'] = 'Password salah.';
+$labels['start'] = 'Lanjut';
+$labels['scan'] = 'Pindai kode QR ini dengan aplikasi authenticator.';
+$labels['manual'] = 'Tidak bisa memindai? Ketik kunci ini di aplikasi:';
+$labels['activate'] = 'Aktifkan';
+$labels['cancel'] = 'Batal';
+$labels['enabled'] = 'Verifikasi dua langkah sudah aktif.';
+$labels['savecodes'] = 'Simpan kode cadangan ini di tempat aman, jangan hanya di HP. Tiap kode berlaku sekali kalau HP hilang. Kode ini tidak akan ditampilkan lagi.';
+$labels['saved'] = 'Sudah saya simpan';
+$labels['active'] = 'Verifikasi dua langkah aktif untuk akun ini.';
+$labels['counts'] = 'Sisa kode cadangan: $codes. Perangkat yang diingat: $devices.';
+$labels['forget'] = 'Lupakan semua perangkat';
+$labels['forgotten'] = 'Semua perangkat akan diminta kode saat login berikutnya.';
+$labels['manage'] = 'Kode cadangan baru atau matikan';
+$labels['newcodes'] = 'Buat kode cadangan baru';
+$labels['disable'] = 'Matikan verifikasi';
+$labels['disabled'] = 'Verifikasi dua langkah sudah dimatikan.';

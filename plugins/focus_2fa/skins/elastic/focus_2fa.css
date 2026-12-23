@@ -1,0 +1,15 @@
+form.focus2fa { max-width: 22em; margin: 0 auto; }
+form.focus2fa .focus2fa-info { text-align: center; margin: 1rem 0; }
+form.focus2fa .boxerror { margin: 0 0 1rem; }
+form.focus2fa label { display: block; margin: 0 0 .25rem; }
+#focus2fa-code { font-size: 1.25rem; letter-spacing: .12em; }
+form.focus2fa label[for=focus2fa-remember] { margin: .75rem 0 1rem; }
+form.focus2fa button { width: 100%; }
+.focus2fa-hint { margin: 1rem 0 0; text-align: center; font-size: 90%; }
+.focus2fa-box { max-width: 34em; padding: 1rem; }
+.focus2fa-box h3 { font-size: 1.1rem; margin-top: 2rem; }
+.focus2fa-form { margin: 1rem 0; }
+.focus2fa-form input.form-control { max-width: 18em; margin: .25rem 0 1rem; }
+.focus2fa-qr { background: #fff; }
+.focus2fa-codes { font-size: 1.1rem; line-height: 1.8; padding: .75rem 1rem; border: 1px solid #ced4da; border-radius: 6px; user-select: all; color: inherit; }
+#settings-menu li.focus2fa > a:before, #settings-menu a.focus2fa:before { content: "\f3ed"; }
